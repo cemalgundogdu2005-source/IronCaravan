@@ -1,0 +1,9 @@
+*.fbx binary
+*.png binary
+*.psd binary
+*.wav binary
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.zip binary
+*.pptx binary

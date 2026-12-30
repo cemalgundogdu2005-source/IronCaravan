@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6923cd8b13e18704dac17ee91dc50f4f, type: 3}
+  m_Name: Station_1_Tuzla
+  m_EditorClassIdentifier: 
+  displayName: "Tuzla Ovas\u0131"
+  description: "Tuz f\u0131rt\u0131nalar\u0131n\u0131n ortas\u0131nda bir kasaba.
+    Tuz neredeyse bedava."
+  trackPosition: 0.2
+  priceMultipliers:
+  - 0.5
+  - 1.3
+  - 1.2
+  - 1
+  - 1.2
+  - 1.1
+  - 1.2
+  - 1.3
+  baseStock: 40
+  passengersPerMinute: 5
+  vipChance: 0.08
+  hasWorkshop: 0
+  hasCanyonWorks: 0
+  building:
+    prefab: {fileID: 6158019000789176864, guid: 1fc85a1cd2b3d5d43a03928525aca7b1, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 8, y: 4, z: 5}
+    placeholderColor: {r: 0.62, g: 0.45, b: 0.3, a: 1}

@@ -1,0 +1,73 @@
+<h1>Algorithm Map: which code, which line, where</h1>
+<p class="alt">All files are under <b>Assets/_Project/Scriptler</b> in Unity. Line numbers were read from the code automatically. If the code changes, they can shift; then search for the method name. Class names and code comments are in Turkish, method names are in English.</p>
+
+<h2>1. Summary on one page</h2>
+<table class="kucuk"><tr><th>Algorithm / structure</th><th>Code</th><th>Job in the game</th><th>Called at</th><th>Cost</th></tr>
+<tr><td>Doubly linked list</td><td>[[CiftBagliListe.cs|public sealed class CiftBagliListe]]</td><td>Train wagons</td><td>[[VagonZinciri.cs|public readonly CiftBagliListe<VagonDurumu> Cars]]</td><td>Add/remove O(1)</td></tr>
+<tr><td>Stack</td><td>[[DiziYigin.cs|public sealed class DiziYigin]]</td><td>Ctrl+Z, menu Back, object pool</td><td>[[GeriAlGecmisi.cs|public void Do(]]<br>[[Ekran.cs|public void Push(Ekran]]</td><td>O(1)</td></tr>
+<tr><td>Queue</td><td>[[HalkaKuyruk.cs|public sealed class HalkaKuyruk]]</td><td>Platform line, telegraph, bandit waves</td><td>[[PeronSirasi.cs|_line.Enqueue(slot)]]<br>[[OlayZamanlayici.cs|_pending.Enqueue]]<br>[[HaydutSistemi.cs|_waves.Enqueue]]</td><td>O(1)</td></tr>
+<tr><td>Ring buffer (deque)</td><td>[[HalkaTampon.cs|public sealed class HalkaTampon]]</td><td>Time Compass</td><td>[[ZamanPusulasi.cs|_motion.PushBack]]</td><td>O(1)</td></tr>
+<tr><td>Min-heap (priority queue)</td><td>[[OncelikKuyrugu.cs|public sealed class OncelikKuyrugu]]</td><td>Governor, timed events</td><td>[[PeronSirasi.cs|_vip.Push]]<br>[[OlayZamanlayici.cs|public void ScheduleAt]]</td><td>O(log n)</td></tr>
+<tr><td>Decrease-key heap</td><td>[[OncelikKuyrugu.cs|public sealed class IndeksliOncelikKuyrugu]]</td><td>Inside Dijkstra</td><td>[[RotaBulucu.cs|_open.TryUpdatePriority]]</td><td>O(log n)</td></tr>
+<tr><td>Dijkstra</td><td>[[RotaBulucu.cs|public bool FindFastest]]</td><td>Fastest route on the map</td><td>[[HaritaEkrani.cs|Planner.FindFastest]]</td><td>O((V+E) log V)</td></tr>
+<tr><td>BFS</td><td>[[RotaBulucu.cs|public int Hops]]</td><td>Number of stops</td><td>[[HaritaEkrani.cs|Planner.Hops]]</td><td>O(V+E)</td></tr>
+<tr><td>Insertion Sort</td><td>[[Siralama.cs|public static void InsertionSort<T, TComparer>(T[] a, int lo]]</td><td>Adding cargo</td><td>[[YukAmbari.cs|Siralama.InsertionSort]]</td><td>O(n) if almost sorted, worst O(n²)</td></tr>
+<tr><td>Merge Sort (array)</td><td>[[Siralama.cs|public static void MergeSort<T, TComparer>(T[] a]]</td><td>Market table</td><td>[[PazarTablosu.cs|Siralama.MergeSort(]]</td><td>O(n log n), stable</td></tr>
+<tr><td>Merge Sort (linked list)</td><td>[[Siralama.cs|public static void MergeSort<T, TComparer>(CiftBagliListe]]</td><td>Arranging wagons</td><td>[[VagonZinciri.cs|Siralama.MergeSort(wagons]]</td><td>O(n log n), stable</td></tr>
+<tr><td>Hybrid Quick Sort</td><td>[[Siralama.cs|public static void QuickSort]]</td><td>10,001 caravans, auto load</td><td>[[SiralamaTablosu.cs|Siralama.QuickSort(]]<br>[[OtomatikYukleyici.cs|Siralama.QuickSort(]]</td><td>O(n log n)</td></tr>
+<tr><td>Heap Sort</td><td>[[Siralama.cs|public static void HeapSort]]</td><td>Safety net of Quick Sort</td><td>[[Siralama.cs|HeapSortRange(a, lo, hi, cmp); return;]]</td><td>O(n log n)</td></tr>
+<tr><td>Top-K</td><td>[[Siralama.cs|public static int TopK]]</td><td>5 best trades</td><td>[[TicaretAnalizi.cs|Siralama.TopK(]]</td><td>O(n log k)</td></tr>
+<tr><td>Greedy</td><td>[[OtomatikYukleyici.cs|public static int Plan]]</td><td>Auto Load button</td><td>[[OyunYoneticisi.cs|OtomatikYukleyici.Plan]]</td><td>O(G·S + G log G)</td></tr>
+<tr><td>Linear scan</td><td>[[OtomatikSatici.cs|public static int Plan]]</td><td>Auto Sell button</td><td>[[OyunYoneticisi.cs|OtomatikSatici.Plan]]</td><td>O(n)</td></tr>
+<tr><td>Binary search</td><td>[[RayYolu.cs|public void Evaluate]]<br>[[YukAmbari.cs|int IndexOf(int good)]]<br>[[DonguHatti.cs|public int LineAt]]</td><td>Position on the track, good in the hold, which line</td><td>[[TrenGorunumu.cs|_train.Evaluate]]</td><td>O(log n)</td></tr>
+<tr><td>Counting Sort</td><td>[[IstasyonAgi.cs|public IstasyonAgi(int nodeCount]]</td><td>Building the map graph</td><td>[[DonguHatti.cs|return new IstasyonAgi(]]</td><td>O(V+E)</td></tr>
+<tr><td>Command pattern</td><td>[[GeriAlGecmisi.cs|public interface IKomut]]</td><td>Undoable move in the canyon</td><td>[[OyunYoneticisi.cs|CanyonHistory.Do(]]</td><td>O(1)</td></tr>
+<tr><td>Object pool</td><td>[[NesneHavuzu.cs|public sealed class NesneHavuzu]]</td><td>Bandits, walking passengers</td><td>[[HaydutSistemi.cs|_pool.Get()]]<br>[[IstasyonGorunumu.cs|_walkerPool.Get()]]</td><td>O(1)</td></tr>
+<tr><td>State machine</td><td>[[Haydut.cs|enum State]]</td><td>Bandit: chase, flee, die</td><td>[[Haydut.cs|public bool Tick]]</td><td>O(1)</td></tr>
+<tr><td>Catmull-Rom curve</td><td>[[RayYolu.cs|Vector3 CatmullRom(]]</td><td>Curved shape of the track</td><td>[[RayYolu.cs|public void Bake]]</td><td>O(number of samples)</td></tr>
+</table>
+
+<h2>2. How does it work?</h2>
+
+<h3>Linked list: the train</h3>
+<p>Every car is a node and knows the car in front (Prev) and behind (Next). <b>Why not an array?</b> Adding a wagon in the middle of an array shifts everything behind it. In a list only a few links change.</p>
+<table class="kucuk"><tr><th>In the game</th><th>Method</th><th>Line</th></tr>
+<tr><td>Buying a wagon</td><td>AddLast</td><td>[[CiftBagliListe.cs|public ListeDugumu<T> AddLast]]</td></tr>
+<tr><td>A bandit cut the link</td><td>SplitAfter</td><td>[[CiftBagliListe.cs|public CiftBagliListe<T> SplitAfter]]</td></tr>
+<tr><td>The wagon reconnected</td><td>Concat</td><td>[[CiftBagliListe.cs|public void Concat]]</td></tr>
+<tr><td>Turntable</td><td>Reverse</td><td>[[CiftBagliListe.cs|public void Reverse]]</td></tr>
+<tr><td>Wagons follow the locomotive</td><td>Follow</td><td>[[VagonZinciri.cs|public void Follow]]</td></tr></table>
+
+<h3>Queue and heap: the platform</h3>
+<ol><li>A normal passenger enters the queue, a governor enters the heap: [[PeronSirasi.cs|public bool Arrive]]</li>
+<li>Patience goes down every frame. When it runs out, the passenger is <b>not deleted</b> but marked as cancelled; deleting from the middle would be O(n): [[PeronSirasi.cs|_cancelled[slot] = true]]</li>
+<li>When boarding, governors go first, then the first valid passenger in the queue: [[PeronSirasi.cs|public bool TryBoard]]</li></ol>
+
+<h3>Ring buffer: Time Compass</h3>
+<ol><li>Position and speed are saved 50 times per second: [[ZamanPusulasiKontrol.cs|_compass.Record(]]</li>
+<li>After 500 records, the oldest one is overwritten: [[HalkaTampon.cs|public void PushBack]]</li>
+<li>While T is held, it reads back from the newest: [[HalkaTampon.cs|public bool TryPopBack]]</li>
+<li>If a wagon broke off after that moment, it is reversed: [[ZamanPusulasiKontrol.cs|void Undo(]]</li></ol>
+
+<h3>Dijkstra: fastest route</h3>
+<ol><li>The start has distance 0, all other stations start at infinity.</li>
+<li>Take the station closest to the start from the heap: [[RotaBulucu.cs|int u = _open.Pop();]]</li>
+<li>If going through this station is shorter, update the time of its neighbors: [[RotaBulucu.cs|float alt = _dist[u]]]</li>
+<li>The time of a stormy line is multiplied by 2, so the route can change: [[IstasyonAgi.cs|public float Factor]]</li>
+<li>Shortcut tracks are extra edges in the graph, so the Dijkstra code does not change: [[DonguHatti.cs|var s = shortcuts[k];]]</li>
+<li>When the target is reached, the path is read backwards.</li></ol>
+
+<h3>Sorting: which one and why?</h3>
+<table class="kucuk"><tr><th>Job</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Adding cargo</td><td>Insertion</td><td>The list is already sorted, only the last item moves into place: O(n)</td></tr>
+<tr><td>Market table</td><td>Merge</td><td>Stable: click rarity, then price, and equal prices stay in rarity order</td></tr>
+<tr><td>Arranging wagons</td><td>List Merge</td><td>A linked list has no index access, and merge does not need it; wagons are not copied</td></tr>
+<tr><td>10,001 caravans</td><td>Hybrid Quick</td><td>Works in place without an extra array; switches to Heap Sort in the bad case</td></tr>
+<tr><td>5 best trades</td><td>Top-K</td><td>No need to sort everything</td></tr></table>
+
+<h3>Undo / redo</h3>
+<p>There are two stacks. A move goes into the first one: [[GeriAlGecmisi.cs|public void Do(]]. Ctrl+Z moves it to the second one: [[GeriAlGecmisi.cs|public bool Undo]]. A new move clears the second stack, because we are now on a different path.</p>
+
+<h2>3. All scripts</h2>
+<p>In Unity, every file starts with the same explanation as a comment, in Turkish.</p>
+{{FILES}}

@@ -1,0 +1,98 @@
+<h1>Iron Caravan: Oyun Mekanikleri</h1>
+<p class="alt">Oyunun ne olduğu, nasıl oynandığı ve her mekaniğin tam kuralları. Sayılar oyundaki güncel ayarlardır.</p>
+
+<h2>1. Oyun nedir?</h2>
+<p>1887'ye benzeyen bir dünyada Büyük Deprem yolları yıkmış, şehirler birbirinden kopmuştur. Ayakta kalan tek ağ demiryoludur. Makinist <b>Nevra Demirci</b>, dedesinden kalan lokomotifle 6 şehri yeniden bağlar, ticaret yapar ve kayıp kardeşinin izini sürer.</p>
+<p><b>Tür:</b> 3D, izometrik, tek oyunculu tren ve ticaret oyunu. <b>Motor:</b> Unity 2022.3, C#.</p>
+
+<h2>2. Temel oyun döngüsü</h2>
+<p class="dongu">İstasyonda dur → yolcu ve mal al → yola çık, tehlikeleri atlat → başka şehirde sat → treni güçlendir → tekrar yola çık</p>
+
+<h2>3. Kontroller</h2>
+<table><tr><th>Tuş</th><th>Ne yapar</th></tr>
+<tr><td>W / S</td><td>İleri / geri</td></tr>
+<tr><td>Boşluk</td><td>Fren</td></tr>
+<tr><td>Fare sol tık</td><td>Haydut vur, düğmelere bas</td></tr>
+<tr><td>Fare tekerleği</td><td>Kamerayı yaklaştır / uzaklaştır</td></tr>
+<tr><td>V</td><td>Önündeki ilk kestirmeye sap (tekrar basınca vazgeç)</td></tr>
+<tr><td>T (basılı tut)</td><td>Zamanı geri sar</td></tr>
+<tr><td>Esc</td><td>Bir önceki ekrana dön; yoldayken mola menüsü</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Kanyon bulmacasında geri al / yinele</td></tr></table>
+
+<h2>4. Kazanma ve kaybetme</h2>
+<ul><li><b>Kazanma:</b> Kasadaki para <b>12.000 akçe</b> olunca Bölüm 1 biter. Oyuna 1.200 akçe ile başlarsın.</li>
+<li><b>Kaybetme:</b> Tren <b>60 saniye vagonsuz</b> kalırsa kervan dağılır ve oyun biter. Kurtulmak için T ile zamanı geri sarabilir ya da Demirkapı'daki atölyeden vagon alabilirsin. Kopan vagon hâlâ rayda bekliyorsa ya da tren istasyondaysa süre işlemez.</li></ul>
+
+<h2>5. Tren sürüşü</h2>
+<ul><li>En yüksek hız 60 km/sa, geri viteste bunun %35'i.</li>
+<li>Tren ağırlaştıkça <b>yavaş hızlanır</b>: ivme, lokomotif ağırlığının toplam ağırlığa oranıyla çarpılır.</li>
+<li>Bir peronun üstünde durunca istasyon menüsü kendiliğinden açılır.</li>
+<li>Ray kapalı bir halkadır, hep ileri giderek bütün istasyonları dolaşabilirsin.</li></ul>
+
+<h2>6. İstasyonlar</h2>
+<table><tr><th>İstasyon</th><th>Özelliği</th></tr>
+<tr><td>Demirkapı</td><td>Başlangıç yeri, <b>atölye</b> burada. Kömür ve saat ucuz.</td></tr>
+<tr><td>Tuzla Ovası</td><td>Tuz yarı fiyatına.</td></tr>
+<tr><td>Kanyon Şantiyesi</td><td><b>Ray bulmacası</b> burada. Barut çok pahalı, barut satmak için iyi yer.</td></tr>
+<tr><td>Kervansaray</td><td>Baharat, kumaş ve çay ucuz. En kalabalık peron.</td></tr>
+<tr><td>Bakır Vadisi</td><td>Bakır yarı fiyatına.</td></tr>
+<tr><td>Bozkır Hanı</td><td>Saat, baharat, çay ve kumaş çok pahalı, satmak için en iyi yer. Barut ucuz.</td></tr></table>
+<p class="ipucu"><b>En kârlı başlangıç:</b> Demirkapı'dan saat al (210 akçe), Bozkır Hanı'nda sat (408 akçe).</p>
+
+<h2>7. Yolcular</h2>
+<ul><li>Peronda <b>ilk gelen ilk biner</b>.</li>
+<li><b>Vali</b> sırayı atlar ve biletin 3 katını öder.</li>
+<li>Her yolcunun 60-140 saniye sabrı vardır, bitince sıradan ayrılır.</li>
+<li>Bilet = 30 akçe + metre başına 0,12 akçe. Para, yolcu <b>kendi durağında inince</b> ödenir.</li>
+<li>Koltuk sayısı yolcu vagonlarından gelir: vagon başına 16 kişi.</li></ul>
+
+<h2>8. Pazar</h2>
+<ul><li>8 mal vardır: tuz, kömür, kumaş, çay, bakır, baharat, barut, saat.</li>
+<li>Her şehirde fiyat farklıdır. Satarken alış fiyatının <b>%85'ini</b> alırsın.</li>
+<li>Yük vagonu başına 30 ton yer vardır, her malın ağırlığı farklıdır.</li>
+<li>Sütun başlığına tıklayınca tablo sıralanır.</li>
+<li><b>Otomatik Yükle</b>, ton başına en çok kazandıran maldan başlayarak ambarı doldurur.</li>
+<li><b>Otomatik Sat</b>, sadece kâr bırakan malları satar. Zararına satmaz, o malları başka şehre taşırsın.</li>
+<li><b>Otomatik Al-Sat</b> ikisini art arda yapar: önce kârlı malı satar, sonra ambarı yeni malla doldurur. Az önce sattığını geri almaz.</li>
+<li><b>Konsorsiyum</b> arada bir fiyatları 0,6 ile 1,7 kat arasında oynatır. Pahalılaşan fiyat kırmızı, ucuzlayan yeşil görünür.</li></ul>
+
+<h2>9. Atölye (Demirkapı)</h2>
+<table><tr><th>İşlem</th><th>Fiyat</th><th>Etkisi</th></tr>
+<tr><td>Yük vagonu</td><td>600</td><td>+30 ton yer</td></tr>
+<tr><td>Yolcu vagonu</td><td>800</td><td>+16 koltuk</td></tr>
+<tr><td>Zırhlı vagon</td><td>1.500</td><td>Haydutlara kendiliğinden ateş eder (%60 isabet)</td></tr>
+<tr><td>Motor (4 seviye)</td><td>1.500'den başlar</td><td>Seviye başına %20 ivme, %12 hız</td></tr>
+<tr><td>Otomatik Diz</td><td>Ücretsiz</td><td>Zırhlı öne, sonra yolcu, sonra yük</td></tr>
+<tr><td>Döner Platform</td><td>Ücretsiz</td><td>Vagon sırasını ters çevirir</td></tr></table>
+<p class="ipucu"><b>Neden sıra önemli?</b> Haydutlar hep <b>son vagonu</b> koparır. Değerli vagonu öne almak onu korur.</p>
+
+<h2>10. Haydutlar</h2>
+<ul><li>İlk dalga 75. saniyede gelir, sonrakiler 70-110 saniyede bir, 2-4 kişiyle.</li>
+<li>Trenin kuyruğuna yetişip <b>2,5 saniye</b> kalan haydut son vagonun bağını keser.</li>
+<li>Fareyle tıklayınca vurulur, her biri 60 akçe kazandırır.</li>
+<li>Haydutlar saniyede 19 metre koşar. Motoru 2. seviyeye çıkarınca tren onlardan hızlı olur.</li>
+<li>İstasyona girince kaçarlar.</li></ul>
+
+<h2>11. Kopan vagon</h2>
+<p>Kopan vagon rayda olduğu yerde kalır. <b>20 saniye</b> içinde geri vitesle gidip değersen yeniden bağlanır. Süre dolarsa kaybolur. Kaybolan vagonun taşıdığı fazla yük ve yolcu, bir sonraki istasyonda düşülür.</p>
+
+<h2>12. Zaman Pusulası</h2>
+<ul><li>T basılı tutulunca son <b>10 saniye</b> geri sarılır: trenin yeri, hızı ve kopan vagonlar.</li>
+<li>Şarjı 30 saniyede dolar.</li>
+<li>İstasyona girince geçmiş silinir, böylece alışveriş geri sarılamaz.</li>
+<li>Vurulan haydutlar geri gelmez.</li></ul>
+
+<h2>13. Tuz fırtınası ve harita</h2>
+<ul><li>Fırtına bir hattı 30-45 saniye kapatır, o hatta hız yarıya düşer.</li>
+<li>Haritada bir hedef seçince <b>en hızlı rota</b> bulunur. Fırtınalı hat iki kat uzun sayılır.</li>
+<li><b>4 kestirme ray</b> var: Demirkapı → Kervansaray (40 akçe, 16 sn), Tuzla Ovası → Kervansaray (30 akçe, 13 sn), Kervansaray → Demirkapı (40 akçe, 18 sn), Bakır Vadisi → Kanyon Şantiyesi (70 akçe, 25 sn). Tek yönlüdür.</li>
+<li>Yolda <b>V</b> tuşuna basarsan makas açılır, ücret ödenir ve tren önündeki ilk kestirme raya sapar. Basmazsan normal raydan devam eder. Makasa varmadan tekrar V'ye basarsan vazgeçersin, para geri gelir. Tren kestirmede de rayın üstünde gerçekten gider, öbür istasyonun önünde ana raya katılır. Kestirmede fırtına yoktur ama haydut gelebilir.</li>
+<li>Harita, kestirmeli süreyi sadece raydan gidilen süreyle karşılaştırır.</li>
+<li>Harita ayrıca durak sayısını ve <b>en kârlı 5 ticaret rotasını</b> gösterir.</li></ul>
+
+<h2>14. Kanyon bulmacası</h2>
+<p>9 x 6 karelik ızgarada soldaki girişi sağdaki çıkışa rayla bağlarsın. Kareye tıkladıkça karo değişir (düz, köşe, boş). Kayalara ray konmaz. Ctrl+Z ile geri alabilirsin. Ödülü <b>2.000 akçe</b>, bir kez alınır.</p>
+<p class="ipucu"><b>Çözüm</b> (satır ve sütun 1'den başlar): 2. satırda 3 sütun ilerle, 3. sütunda aşağı in, 3. satırda 6. sütuna git, aşağı in, 4. satırda 9. sütuna git, aşağı inip 5. satırdan çık.</p>
+
+<h2>15. Kervan sıralaması</h2>
+<p>Toplam kazancın, bilgisayarın ürettiği 10.000 kervanla karşılaştırılır. Tablo her açılışta yeniden sıralanır ve sıralamanın kaç milisaniye sürdüğü ekranda yazar.</p>

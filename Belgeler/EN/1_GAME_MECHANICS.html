@@ -1,0 +1,98 @@
+<h1>Iron Caravan: Game Mechanics</h1>
+<p class="alt">What the game is, how to play it and the exact rules of every mechanic. The numbers are the current settings in the game. The game screens are in Turkish, so the Turkish button names are given where they help.</p>
+
+<h2>1. What is the game?</h2>
+<p>In a world that looks like 1887, the Great Earthquake destroyed the roads and cut the cities off from each other. The railway is the only network left. Train driver <b>Nevra Demirci</b> uses their grandfather's old locomotive to reconnect 6 cities, trade goods and search for a lost sibling.</p>
+<p><b>Genre:</b> 3D, isometric, single player train and trading game. <b>Engine:</b> Unity 2022.3, C#.</p>
+
+<h2>2. Core loop</h2>
+<p class="dongu">Stop at a station → take passengers and goods → travel and survive the dangers → sell in another city → upgrade the train → travel again</p>
+
+<h2>3. Controls</h2>
+<table><tr><th>Key</th><th>Action</th></tr>
+<tr><td>W / S</td><td>Forward / reverse</td></tr>
+<tr><td>Space</td><td>Brake</td></tr>
+<tr><td>Left mouse button</td><td>Shoot bandits, press buttons</td></tr>
+<tr><td>Mouse wheel</td><td>Zoom in / out</td></tr>
+<tr><td>V</td><td>Take the first shortcut ahead (press again to cancel)</td></tr>
+<tr><td>T (hold)</td><td>Rewind time</td></tr>
+<tr><td>Esc</td><td>Go back to the previous screen; pause menu while driving</td></tr>
+<tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo in the canyon puzzle</td></tr></table>
+
+<h2>4. Win and lose conditions</h2>
+<ul><li><b>Win:</b> Chapter 1 ends when you have <b>12,000 akçe</b> (the money in the game). You start with 1,200 akçe.</li>
+<li><b>Lose:</b> If the train has <b>no wagon for 60 seconds</b>, the caravan breaks up and the game is over. To survive, rewind time with T or buy a wagon at the workshop in Demirkapı. The countdown stops while a detached wagon is still waiting on the track, or while the train is at a station.</li></ul>
+
+<h2>5. Driving the train</h2>
+<ul><li>Top speed is 60 km/h. Reverse speed is 35% of that.</li>
+<li>A heavier train <b>accelerates more slowly</b>: acceleration is multiplied by locomotive mass divided by total mass.</li>
+<li>When you stop at a platform, the station menu opens automatically.</li>
+<li>The track is a closed loop, so you can visit every station by driving forward.</li></ul>
+
+<h2>6. Stations</h2>
+<table><tr><th>Station</th><th>What is special</th></tr>
+<tr><td>Demirkapı</td><td>Starting point. The <b>workshop</b> is here. Coal and watches are cheap.</td></tr>
+<tr><td>Tuzla Ovası</td><td>Salt is half price.</td></tr>
+<tr><td>Kanyon Şantiyesi</td><td>The <b>rail puzzle</b> is here. Gunpowder is very expensive, so it is a good place to sell it.</td></tr>
+<tr><td>Kervansaray</td><td>Spices, fabric and tea are cheap. The busiest platform.</td></tr>
+<tr><td>Bakır Vadisi</td><td>Copper is half price.</td></tr>
+<tr><td>Bozkır Hanı</td><td>Watches, spices, tea and fabric are very expensive: the best place to sell. Gunpowder is cheap.</td></tr></table>
+<p class="ipucu"><b>Best first trade:</b> buy watches in Demirkapı (210 akçe) and sell them in Bozkır Hanı (408 akçe).</p>
+
+<h2>7. Passengers</h2>
+<ul><li>On the platform, <b>first come, first served</b>.</li>
+<li>A <b>governor</b> (vali) skips the line and pays 3 times the ticket price.</li>
+<li>Every passenger has 60-140 seconds of patience. When it runs out, they leave the line.</li>
+<li>Ticket = 30 akçe + 0.12 akçe per meter. You get the money when the passenger <b>gets off at their own stop</b>.</li>
+<li>Seats come from passenger wagons: 16 per wagon.</li></ul>
+
+<h2>8. Market</h2>
+<ul><li>There are 8 goods: salt (tuz), coal (kömür), fabric (kumaş), tea (çay), copper (bakır), spices (baharat), gunpowder (barut), watches (saat).</li>
+<li>Prices are different in every city. When you sell, you get <b>85%</b> of the buying price.</li>
+<li>Each cargo wagon holds 30 tons, and each good has a different weight.</li>
+<li>Click a column title to sort the table.</li>
+<li><b>Auto load</b> (Otomatik Yükle) fills the hold, starting with the good that earns the most per ton.</li>
+<li><b>Auto sell</b> (Otomatik Sat) sells only the goods that make a profit. It never sells at a loss, so you carry those goods to another city.</li>
+<li><b>Auto trade</b> (Otomatik Al-Sat) does both: it sells first, then fills the hold again. It does not buy back what it just sold.</li>
+<li>From time to time the <b>Consortium</b> changes prices to between 0.6 and 1.7 times normal. Higher prices are red, lower prices are green.</li></ul>
+
+<h2>9. Workshop (Demirkapı)</h2>
+<table><tr><th>Action</th><th>Price</th><th>Effect</th></tr>
+<tr><td>Cargo wagon</td><td>600</td><td>+30 tons of space</td></tr>
+<tr><td>Passenger wagon</td><td>800</td><td>+16 seats</td></tr>
+<tr><td>Armored wagon</td><td>1,500</td><td>Shoots at bandits automatically (60% hit chance)</td></tr>
+<tr><td>Engine (4 levels)</td><td>From 1,500</td><td>+20% acceleration and +12% speed per level</td></tr>
+<tr><td>Auto arrange (Otomatik Diz)</td><td>Free</td><td>Armored first, then passenger, then cargo</td></tr>
+<tr><td>Turntable (Döner Platform)</td><td>Free</td><td>Reverses the order of the wagons</td></tr></table>
+<p class="ipucu"><b>Why does the order matter?</b> Bandits always cut the <b>last wagon</b>. Moving a valuable wagon forward protects it.</p>
+
+<h2>10. Bandits</h2>
+<ul><li>The first wave comes at 75 seconds. Later waves come every 70-110 seconds with 2-4 bandits.</li>
+<li>A bandit who stays at the end of the train for <b>2.5 seconds</b> cuts the last wagon.</li>
+<li>Click on a bandit to shoot. Each one gives 60 akçe.</li>
+<li>Bandits run at 19 meters per second. With engine level 2, the train is faster than they are.</li>
+<li>They run away when you enter a station.</li></ul>
+
+<h2>11. Detached wagon</h2>
+<p>A detached wagon stays where it is on the track. If you reverse and touch it within <b>20 seconds</b>, it reconnects. After that it is lost. The extra cargo and passengers of a lost wagon are removed at the next station.</p>
+
+<h2>12. Time Compass</h2>
+<ul><li>Hold T to rewind the last <b>10 seconds</b>: the train's position, its speed and detached wagons.</li>
+<li>It recharges in 30 seconds.</li>
+<li>Entering a station clears the history, so you cannot rewind trades.</li>
+<li>Bandits you shot do not come back.</li></ul>
+
+<h2>13. Salt storm and map</h2>
+<ul><li>A storm covers one line for 30-45 seconds. Your speed is cut in half on that line.</li>
+<li>Choose a target on the map to find the <b>fastest route</b>. A stormy line counts as two times longer.</li>
+<li>There are <b>4 shortcut tracks</b>: Demirkapı → Kervansaray (40 akçe, 16 s), Tuzla Ovası → Kervansaray (30 akçe, 13 s), Kervansaray → Demirkapı (40 akçe, 18 s), Bakır Vadisi → Kanyon Şantiyesi (70 akçe, 25 s). They are one-way.</li>
+<li>Press <b>V</b> while driving to set the switch: you pay the fee and the train turns onto the first shortcut ahead. If you do not press it, the train stays on the normal rail. Press V again before the switch to cancel and get the money back. The train really drives on the shortcut rails and joins the main rail before the other station. There are no storms on a shortcut, but bandits can still come.</li>
+<li>The map compares the time with shortcuts to the time by rail only.</li>
+<li>The map also shows the number of stops and the <b>5 most profitable trade routes</b>.</li></ul>
+
+<h2>14. Canyon puzzle</h2>
+<p>On a 9 x 6 grid, you connect the entrance on the left to the exit on the right with rails. Each click changes the tile (straight, corner, empty). You cannot put rails on rocks. Ctrl+Z takes back a move. The reward is <b>2,000 akçe</b>, one time only.</p>
+<p class="ipucu"><b>Solution</b> (rows and columns start at 1): go 3 columns along row 2, go down in column 3, follow row 3 to column 6, go down, follow row 4 to column 9, go down and leave from row 5.</p>
+
+<h2>15. Caravan ranking</h2>
+<p>Your total earnings are compared with 10,000 caravans created by the computer. The table is sorted again every time you open it, and the screen shows how many milliseconds the sort took.</p>

@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e211afcf37935f4ba152265c746410a, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  goods:
+  - {fileID: 11400000, guid: 7b57d7f1a3643564b93b1eb13701dd8d, type: 2}
+  - {fileID: 11400000, guid: 78f484f29568cfa4b9652fdc8df47aed, type: 2}
+  - {fileID: 11400000, guid: 43a5c0f5933cd0946928b2101fc95419, type: 2}
+  - {fileID: 11400000, guid: 176259059765eb4489658824cf3254de, type: 2}
+  - {fileID: 11400000, guid: 7843e8b0b9d78134a8d7779ab37fc0f1, type: 2}
+  - {fileID: 11400000, guid: 43b78c8cf58d156439164604ba50dca8, type: 2}
+  - {fileID: 11400000, guid: a037fe02565b6004fb8b56c9efc07d07, type: 2}
+  - {fileID: 11400000, guid: b657ca595f18f7544af617812cbca3e3, type: 2}
+  stations:
+  - {fileID: 11400000, guid: d5457c0ca6824574ebdebb36a49d985e, type: 2}
+  - {fileID: 11400000, guid: 7da27891526db124595f41db35201ebd, type: 2}
+  - {fileID: 11400000, guid: 8ed7784a63b75f7499a2beaf83445102, type: 2}
+  - {fileID: 11400000, guid: 4da80bfc85988354fa954205b7b9423c, type: 2}
+  - {fileID: 11400000, guid: 6f8007f0a54e1fa4a82c16165d2eb016, type: 2}
+  - {fileID: 11400000, guid: fee99fc9aeebb6f47b01d5db63630d64, type: 2}
+  startMoney: 1200
+  goalMoney: 12000
+  fareBase: 30
+  farePerMeter: 0.12
+  vipFareMultiplier: 3
+  engineUpgradeBaseCost: 1500
+  engineUpgradeCostGrowth: 1.8
+  engineAccelerationPerLevel: 0.2
+  engineSpeedPerLevel: 0.12
+  maxEngineLevel: 4
+  canyonReward: 2000
+  platformCapacity: 32
+  passengerPatience: {x: 60, y: 140}
+  firstBanditWave: 75
+  banditInterval: {x: 70, y: 110}
+  banditsPerWave: {x: 2, y: 4}
+  banditSpeed: 19
+  banditCutSeconds: 2.5
+  banditBounty: 60
+  armoredRange: 22
+  armoredFireInterval: 1.2
+  armoredHitChance: 0.6
+  banditModel:
+    prefab: {fileID: 1601308521745569823, guid: 4591881b0f8479e4795e66932ab0c021, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0.9, y: 2.2, z: 1.6}
+    placeholderColor: {r: 0.35, g: 0.18, b: 0.12, a: 1}
+  stormInterval: {x: 60, y: 100}
+  stormDuration: {x: 30, y: 45}
+  stormFactor: 2
+  priceShiftInterval: {x: 80, y: 120}
+  priceShiftFactor: {x: 0.6, y: 1.7}
+  compassSeconds: 10
+  shortcuts:
+  - From: 0
+    To: 3
+    Fee: 40
+  - From: 1
+    To: 3
+    Fee: 30
+  - From: 3
+    To: 0
+    Fee: 40
+  - From: 4
+    To: 2
+    Fee: 70
+  compassRechargeSeconds: 30
+  detachedLostSeconds: 20
+  noWagonLoseSeconds: 60
+  passengerModel:
+    prefab: {fileID: 1226692141572176995, guid: e754083b70d254243991fc0dfef7fef6, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0.6, y: 1.7, z: 0.6}
+    placeholderColor: {r: 0.3, g: 0.35, b: 0.55, a: 1}
+  decorModels:
+  - prefab: {fileID: 1303956620075277539, guid: 86bd7e79c550e9143b36411884f3fc79, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0, y: 0, z: 0}
+    placeholderColor: {r: 0, g: 0, b: 0, a: 0}
+  - prefab: {fileID: 1303956620075277539, guid: 86bd7e79c550e9143b36411884f3fc79, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0, y: 0, z: 0}
+    placeholderColor: {r: 0, g: 0, b: 0, a: 0}
+  - prefab: {fileID: 7515988935061647, guid: b811a68952be2a145aa346436933aec7, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0, y: 0, z: 0}
+    placeholderColor: {r: 0, g: 0, b: 0, a: 0}
+  - prefab: {fileID: 7515988935061647, guid: b811a68952be2a145aa346436933aec7, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0, y: 0, z: 0}
+    placeholderColor: {r: 0, g: 0, b: 0, a: 0}
+  - prefab: {fileID: 7515988935061647, guid: b811a68952be2a145aa346436933aec7, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 0, y: 0, z: 0}
+    placeholderColor: {r: 0, g: 0, b: 0, a: 0}
+  waterTowerModel:
+    prefab: {fileID: 3567350361505839374, guid: f4cef391528285642b7477ca351df986, type: 3}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scale: 1
+    positionOffset: {x: 0, y: 0, z: 0}
+    placeholderSize: {x: 4, y: 6, z: 4}
+    placeholderColor: {r: 0.5, g: 0.32, b: 0.2, a: 1}
+  telegraphSpacing: 30
+  telegraphLateral: -8
+  wireMaterial: {fileID: 2100000, guid: 61a063ce44450e24790cc213b7d76e4c, type: 2}
+  platformMaterial: {fileID: 2100000, guid: 717fedf275af5454f912afa91b9bf25f, type: 2}
+  poleMaterial: {fileID: 2100000, guid: c78632af062e84e4bbc5d01cf7884722, type: 2}
+  smokeMaterial: {fileID: 2100000, guid: d0aa68673506c124ab42ffd16e56aa25, type: 2}
+  decorCount: 140
+  seed: 1887

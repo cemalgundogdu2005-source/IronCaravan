@@ -1,0 +1,73 @@
+<h1>Algoritma Haritası: hangi kod, hangi satır, nerede</h1>
+<p class="alt">Bütün yollar Unity'de <b>Assets/_Project/Scriptler</b> altındadır. Satır numaraları koddan otomatik okundu. Kod değişirse numaralar kayabilir; o zaman metodun adını ara.</p>
+
+<h2>1. Tek sayfada özet</h2>
+<table class="kucuk"><tr><th>Algoritma / yapı</th><th>Kodu nerede</th><th>Oyunda ne işe yarıyor</th><th>Çağrıldığı yer</th><th>Maliyet</th></tr>
+<tr><td>Çift yönlü bağlı liste</td><td>[[CiftBagliListe.cs|public sealed class CiftBagliListe]]</td><td>Tren vagonları</td><td>[[VagonZinciri.cs|public readonly CiftBagliListe<VagonDurumu> Cars]]</td><td>Ekle/çıkar O(1)</td></tr>
+<tr><td>Yığın (stack)</td><td>[[DiziYigin.cs|public sealed class DiziYigin]]</td><td>Ctrl+Z, menüde Geri, nesne havuzu</td><td>[[GeriAlGecmisi.cs|public void Do(]]<br>[[Ekran.cs|public void Push(Ekran]]</td><td>O(1)</td></tr>
+<tr><td>Kuyruk (queue)</td><td>[[HalkaKuyruk.cs|public sealed class HalkaKuyruk]]</td><td>Peron sırası, telgraf, haydut dalgaları</td><td>[[PeronSirasi.cs|_line.Enqueue(slot)]]<br>[[OlayZamanlayici.cs|_pending.Enqueue]]<br>[[HaydutSistemi.cs|_waves.Enqueue]]</td><td>O(1)</td></tr>
+<tr><td>Halka tampon (deque)</td><td>[[HalkaTampon.cs|public sealed class HalkaTampon]]</td><td>Zaman Pusulası</td><td>[[ZamanPusulasi.cs|_motion.PushBack]]</td><td>O(1)</td></tr>
+<tr><td>Min-heap (öncelik kuyruğu)</td><td>[[OncelikKuyrugu.cs|public sealed class OncelikKuyrugu]]</td><td>Vali yolcu, zamanlı olaylar</td><td>[[PeronSirasi.cs|_vip.Push]]<br>[[OlayZamanlayici.cs|public void ScheduleAt]]</td><td>O(log n)</td></tr>
+<tr><td>Decrease-key heap</td><td>[[OncelikKuyrugu.cs|public sealed class IndeksliOncelikKuyrugu]]</td><td>Dijkstra'nın içinde</td><td>[[RotaBulucu.cs|_open.TryUpdatePriority]]</td><td>O(log n)</td></tr>
+<tr><td>Dijkstra</td><td>[[RotaBulucu.cs|public bool FindFastest]]</td><td>Haritada en hızlı rota</td><td>[[HaritaEkrani.cs|Planner.FindFastest]]</td><td>O((V+E) log V)</td></tr>
+<tr><td>BFS</td><td>[[RotaBulucu.cs|public int Hops]]</td><td>Kaç durak var</td><td>[[HaritaEkrani.cs|Planner.Hops]]</td><td>O(V+E)</td></tr>
+<tr><td>Insertion Sort</td><td>[[Siralama.cs|public static void InsertionSort<T, TComparer>(T[] a, int lo]]</td><td>Ambara mal ekleme</td><td>[[YukAmbari.cs|Siralama.InsertionSort]]</td><td>Neredeyse sıralıda O(n), en kötü O(n²)</td></tr>
+<tr><td>Merge Sort (dizi)</td><td>[[Siralama.cs|public static void MergeSort<T, TComparer>(T[] a]]</td><td>Pazar tablosu</td><td>[[PazarTablosu.cs|Siralama.MergeSort(]]</td><td>O(n log n), kararlı</td></tr>
+<tr><td>Merge Sort (bağlı liste)</td><td>[[Siralama.cs|public static void MergeSort<T, TComparer>(CiftBagliListe]]</td><td>Vagonları otomatik dizme</td><td>[[VagonZinciri.cs|Siralama.MergeSort(wagons]]</td><td>O(n log n), kararlı</td></tr>
+<tr><td>Hibrit Quick Sort</td><td>[[Siralama.cs|public static void QuickSort]]</td><td>10.001 kervan, otomatik yükleme</td><td>[[SiralamaTablosu.cs|Siralama.QuickSort(]]<br>[[OtomatikYukleyici.cs|Siralama.QuickSort(]]</td><td>O(n log n)</td></tr>
+<tr><td>Heap Sort</td><td>[[Siralama.cs|public static void HeapSort]]</td><td>Quick Sort'un güvenlik ağı</td><td>[[Siralama.cs|HeapSortRange(a, lo, hi, cmp); return;]]</td><td>O(n log n)</td></tr>
+<tr><td>Top-K</td><td>[[Siralama.cs|public static int TopK]]</td><td>En kârlı 5 rota</td><td>[[TicaretAnalizi.cs|Siralama.TopK(]]</td><td>O(n log k)</td></tr>
+<tr><td>Açgözlü (greedy)</td><td>[[OtomatikYukleyici.cs|public static int Plan]]</td><td>Otomatik Yükle düğmesi</td><td>[[OyunYoneticisi.cs|OtomatikYukleyici.Plan]]</td><td>O(G·S + G log G)</td></tr>
+<tr><td>Doğrusal tarama</td><td>[[OtomatikSatici.cs|public static int Plan]]</td><td>Otomatik Sat düğmesi</td><td>[[OyunYoneticisi.cs|OtomatikSatici.Plan]]</td><td>O(n)</td></tr>
+<tr><td>İkili arama</td><td>[[RayYolu.cs|public void Evaluate]]<br>[[YukAmbari.cs|int IndexOf(int good)]]<br>[[DonguHatti.cs|public int LineAt]]</td><td>Raydaki konum, ambarda mal, hangi hat</td><td>[[TrenGorunumu.cs|_train.Evaluate]]</td><td>O(log n)</td></tr>
+<tr><td>Counting Sort</td><td>[[IstasyonAgi.cs|public IstasyonAgi(int nodeCount]]</td><td>Harita grafını kurma</td><td>[[DonguHatti.cs|return new IstasyonAgi(]]</td><td>O(V+E)</td></tr>
+<tr><td>Command deseni</td><td>[[GeriAlGecmisi.cs|public interface IKomut]]</td><td>Kanyonda geri alınabilir hamle</td><td>[[OyunYoneticisi.cs|CanyonHistory.Do(]]</td><td>O(1)</td></tr>
+<tr><td>Nesne havuzu</td><td>[[NesneHavuzu.cs|public sealed class NesneHavuzu]]</td><td>Haydutlar, yürüyen yolcular</td><td>[[HaydutSistemi.cs|_pool.Get()]]<br>[[IstasyonGorunumu.cs|_walkerPool.Get()]]</td><td>O(1)</td></tr>
+<tr><td>Durum makinesi</td><td>[[Haydut.cs|enum State]]</td><td>Haydut: kovala, kaç, öl</td><td>[[Haydut.cs|public bool Tick]]</td><td>O(1)</td></tr>
+<tr><td>Catmull-Rom eğrisi</td><td>[[RayYolu.cs|Vector3 CatmullRom(]]</td><td>Rayın kıvrımlı şekli</td><td>[[RayYolu.cs|public void Bake]]</td><td>O(örnek sayısı)</td></tr>
+</table>
+
+<h2>2. Nasıl çalışıyor?</h2>
+
+<h3>Bağlı liste: tren</h3>
+<p>Her araç bir düğümdür ve önündekini (Prev) ile arkasındakini (Next) bilir. <b>Neden dizi değil?</b> Ortaya vagon eklemek dizide arkadaki herkesi kaydırır, listede sadece iki bağ değişir.</p>
+<table class="kucuk"><tr><th>Oyunda olan</th><th>Metot</th><th>Satır</th></tr>
+<tr><td>Vagon satın alma</td><td>AddLast</td><td>[[CiftBagliListe.cs|public ListeDugumu<T> AddLast]]</td></tr>
+<tr><td>Haydut bağı kesti</td><td>SplitAfter</td><td>[[CiftBagliListe.cs|public CiftBagliListe<T> SplitAfter]]</td></tr>
+<tr><td>Vagon geri bağlandı</td><td>Concat</td><td>[[CiftBagliListe.cs|public void Concat]]</td></tr>
+<tr><td>Döner platform</td><td>Reverse</td><td>[[CiftBagliListe.cs|public void Reverse]]</td></tr>
+<tr><td>Vagonlar lokomotifi takip ediyor</td><td>Follow</td><td>[[VagonZinciri.cs|public void Follow]]</td></tr></table>
+
+<h3>Kuyruk ve heap: peron</h3>
+<ol><li>Normal yolcu kuyruğa, vali heap'e girer: [[PeronSirasi.cs|public bool Arrive]]</li>
+<li>Her karede sabır azalır. Sabrı biten <b>silinmez</b>, iptal işareti alır; ortadan silmek O(n) olurdu: [[PeronSirasi.cs|_cancelled[slot] = true]]</li>
+<li>Binişte önce vali, sonra sıradaki ilk geçerli yolcu alınır: [[PeronSirasi.cs|public bool TryBoard]]</li></ol>
+
+<h3>Halka tampon: Zaman Pusulası</h3>
+<ol><li>Saniyede 50 kez konum ve hız yazılır: [[ZamanPusulasiKontrol.cs|_compass.Record(]]</li>
+<li>500 kayıt dolunca en eskinin üstüne yazılır: [[HalkaTampon.cs|public void PushBack]]</li>
+<li>T basılıyken en yeniden geriye gidilir: [[HalkaTampon.cs|public bool TryPopBack]]</li>
+<li>Vagon kopması o andan sonra olduysa tersine çevrilir: [[ZamanPusulasiKontrol.cs|void Undo(]]</li></ol>
+
+<h3>Dijkstra: en hızlı rota</h3>
+<ol><li>Başlangıç 0, diğer istasyonlar sonsuz uzakta sayılır.</li>
+<li>Heap'ten başlangıca en yakın istasyon alınır: [[RotaBulucu.cs|int u = _open.Pop();]]</li>
+<li>Komşulara bu istasyon üzerinden gitmek daha kısaysa süre güncellenir: [[RotaBulucu.cs|float alt = _dist[u]]]</li>
+<li>Fırtınalı hattın süresi 2 ile çarpılır, bu yüzden rota değişebilir: [[IstasyonAgi.cs|public float Factor]]</li>
+<li>Kestirme raylar grafa fazladan kenar olarak eklenir, Dijkstra'nın kodu değişmez: [[DonguHatti.cs|var s = shortcuts[k];]]</li>
+<li>Hedefe gelince yol geriye doğru okunur.</li></ol>
+
+<h3>Sıralamalar: neden hangisi?</h3>
+<table class="kucuk"><tr><th>İş</th><th>Seçilen</th><th>Neden</th></tr>
+<tr><td>Ambara mal ekleme</td><td>Insertion</td><td>Liste zaten sıralı, sadece son eleman yerine kayar: O(n)</td></tr>
+<tr><td>Pazar tablosu</td><td>Merge</td><td>Kararlı: önce nadirliğe, sonra fiyata tıklarsan eşit fiyatlılar nadirlik sırasını korur</td></tr>
+<tr><td>Vagon dizme</td><td>Liste Merge</td><td>Bağlı listede indeksle erişim yok, merge buna uygun; vagon kopyalanmaz</td></tr>
+<tr><td>10.001 kervan</td><td>Hibrit Quick</td><td>Yerinde çalışır, ek bellek istemez; kötü durumda Heap Sort'a geçer</td></tr>
+<tr><td>En iyi 5 rota</td><td>Top-K</td><td>Hepsini sıralamaya gerek yok</td></tr></table>
+
+<h3>Geri al / yinele</h3>
+<p>İki yığın vardır. Yapılan hamle birinciye girer: [[GeriAlGecmisi.cs|public void Do(]]. Ctrl+Z onu ikinciye taşır: [[GeriAlGecmisi.cs|public bool Undo]]. Yeni hamle yapılınca ikinci yığın silinir, çünkü artık başka bir yola girilmiştir.</p>
+
+<h2>3. Bütün scriptler</h2>
+<p>Unity'de her dosyanın en başında da aynı açıklama yorum satırı olarak durur.</p>
+{{DOSYALAR}}
